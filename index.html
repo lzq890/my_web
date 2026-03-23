@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人网页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        /* 整体背景 */
+        body {
+            background-image: url("backg.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* ———— 顶部导航栏 ———— */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+            background: rgba(100,150,200,0.90);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 999;
+        }
+
+        /* 中间：5个目录 */
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+        .nav-menu a:hover {
+            color: #409eff;
+        }
+
+
+
+        /* ———— 中间个人卡片 ———— */
+        .container {
+            margin-top: 160px;
+            display: flex;
+            justify-content: center;
+            padding: 0 20px;
+        }
+        .card {
+            max-width: 500px;
+            width: 100%;
+            padding: 40px 30px;
+            background-image: url("lzq.jpg");
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        /* 个人简介信息样式 */
+        .info {
+            text-align: left;
+            margin: 20px 0;
+            line-height: 1.8;
+            font-size: 18px;
+            color: #333;
+            font-family:"宋体";
+        }
+        .info p {
+            margin: 6px 0;
+            font-family:"宋体";
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+        }
+
+        .name {
+            font-size: 26px;
+            margin: 18px 0 6px;
+            color: #222;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- 顶部导航栏 -->
+    <div class="navbar">
+
+        <!-- 中间5个目录 -->
+        <div class="nav-menu">
+            <a href="#">首页</a>
+            <a href="game.html" target="_blank">游戏</a>
+            <a href="daily life.html">日常记录</a>
+            <a href="hobby.html" target="_blank" target="_blank">爱好</a>
+            <a href="message.html" targer="_blank">留言板</a>
+            <a href="contact.html" target="_blank">联系我</a>
+        </div>
+    </div>
+
+    <!-- 中间个人卡片 -->
+    <div class="container">
+        <div class="card">
+            <img class="avatar" src="zjy.jpg" alt="头像">
+            <h1 class="name">刘泽奇</h1>
+
+    <div class="info">
+            <p>🎓 大学：西安电子科技大学</p>
+            <p>🎂 生日：2005年12月2日</p>
+            <p>📖 专业：网络空间安全专业</p>
+            <p>🌟 兴趣：打王者、写字</p>
+        </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

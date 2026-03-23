@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的游戏</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+       .back-btn{
+            display:inline-block;
+            margin:0 0 25px 20px;
+            padding:10px 18px;
+            background:#222;
+            color:#fff;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:bold;
+        }
+        body {
+            background-image: url("backg.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 40px 20px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 32px;
+            color: rgba(100,100,200);;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+            margin-bottom: 40px;
+        }
+
+        .game-box {
+            max-width: 900px;
+            margin: 0 auto 50px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .game-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #222;
+        }
+
+        .game-img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .game-desc {
+            font-size: 16px;
+            color: #444;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 👇 返回主页按钮（点它就能退出来！）👇 -->
+    <a href="index.html" class="back-btn">返回</a>
+
+    <h1 class="title" style="font-family:楷体">我的游戏</h1>
+
+    <!-- 王者荣耀 -->
+    <div class="game-box">
+        <h2 class="game-title">王者荣耀</h2>
+        <img class="game-img" src="sunce.jpg" alt="王者荣耀">
+        <p class="game-desc">
+            ~~孙策之神~~
+            世上英雄若无我，春秋写来多逊色；愿得此身安社稷，守我河山日月明。
+             吾年少山河千载豪壮，此身已化万里疆。 开太平百战场来镇四方，执戈手为国前驱保家邦。
+
+        </p>
+    </div>
+
+    <!-- 和平精英 -->
+    <div class="game-box">
+        <h2 class="game-title">和平精英</h2>
+        <img class="game-img" src="hpjy.jpg" alt="和平精英">
+        <p class="game-desc">
+            经典战术竞技手游，喜欢刚枪与运营吃鸡。
+            四排组队欢乐多，钢枪苟分都在行。
+            实际全靠旭峰晓煜带飞~~~
+        </p>
+    </div>
+
+</body>
+</html>

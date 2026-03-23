@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>留言板</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI","微软雅黑",sans-serif;
+}
+
+body{
+    background:url("backg.jpg");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    padding:30px 20px;
+}
+
+.back-btn{
+    display:inline-block;
+    margin:0 0 25px 20px;
+    padding:10px 18px;
+    background:#222;
+    color:#fff;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.title{
+    text-align:center;
+    font-size:36px;
+    color:white;
+    margin-bottom:30px;
+    font-weight:bold;
+}
+
+.input-box{
+    max-width:700px;
+    margin:0 auto 30px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+input, textarea{
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    font-size:15px;
+    background:rgba(255,255,255,0.95);
+}
+
+button{
+    padding:14px;
+    background:#111;
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#333;
+}
+
+.msg-list{
+    max-width:700px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.msg-item{
+    background:rgba(255,255,255,0.9);
+    padding:20px;
+    border-radius:15px;
+    position:relative;
+}
+
+.msg-name{
+    font-weight:bold;
+    color:#222;
+    margin-bottom:6px;
+}
+
+.msg-text{
+    color:#444;
+    line-height:1.6;
+}
+
+.msg-time{
+    font-size:12px;
+    color:#777;
+    margin-top:8px;
+}
+
+/* 删除按钮样式 */
+.del-btn{
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:#ff4444;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    padding:4px 8px;
+    font-size:12px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="back-btn">返回</a>
+<h1 class="title">留言板</h1>
+
+<div class="input-box">
+    <input type="text" id="name" placeholder="输入你的名字">
+    <textarea id="content" rows="4" placeholder="写下你想说的话..."></textarea>
+    <button onclick="sendMsg()">提交留言</button>
+</div>
+
+<div class="msg-list" id="msgList"></div>
+
+<script>
+showMsgs();
+
+function sendMsg(){
+    let name = document.getElementById("name").value;
+    let content = document.getElementById("content").value;
+
+    if(!name || !content){
+        alert("请填写名字和留言内容！");
+        return;
+    }
+
+    let msg = {
+        name: name,
+        content: content,
+        time: new Date().toLocaleString()
+    };
+
+    let msgs = JSON.parse(localStorage.getItem("msgs") || "[]");
+    msgs.unshift(msg);
+    localStorage.setItem("msgs", JSON.stringify(msgs));
+
+    document.getElementById("name").value = "";
+    document.getElementById("content").value = "";
+    showMsgs();
+}
+
+// 显示留言 + 删除按钮
+function showMsgs(){
+    let msgs = JSON.parse(localStorage.getItem("msgs") || "[]");
+    let html = "";
+
+    msgs.forEach((m, index)=>{
+        html += `
+        <div class="msg-item">
+            <button class="del-btn" onclick="delMsg(${index})">删除</button>
+            <div class="msg-name">${m.name}</div>
+            <div class="msg-text">${m.content}</div>
+            <div class="msg-time">${m.time}</div>
+        </div>
+        `;
+    });
+
+    document.getElementById("msgList").innerHTML = html;
+}
+
+// 删除留言函数
+function delMsg(index){
+    if(!confirm("确定要删除这条留言吗？")) return;
+    let msgs = JSON.parse(localStorage.getItem("msgs") || "[]");
+    msgs.splice(index, 1);
+    localStorage.setItem("msgs", JSON.stringify(msgs));
+    showMsgs();
+}
+</script>
+
+</body>
+</html>
